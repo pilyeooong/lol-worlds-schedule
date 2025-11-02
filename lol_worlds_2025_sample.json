@@ -1,0 +1,155 @@
+{
+  "tournament": "LOL Worlds",
+  "year": 2025,
+  "updated_at": "2025-11-02T16:20:00+09:00",
+  "source": {
+    "name": "Leaguepedia (lol.fandom.com) Cargo API",
+    "tables": [
+      "MatchSchedule"
+    ],
+    "reference": "Module:CargoDeclare/MatchSchedule"
+  },
+  "counts": {
+    "total": 3,
+    "past": 2,
+    "upcoming": 1
+  },
+  "past_matches": [
+    {
+      "datetime_utc": "2025-09-25T12:00:00+00:00",
+      "datetime_kst": "2025-09-25T21:00:00+09:00",
+      "overview_page": "2025 Season World Championship/Play-In",
+      "phase": "Play-In",
+      "round": "Round 1",
+      "best_of": 3,
+      "teams": {
+        "team1": {
+          "name": "T1",
+          "logo": "T1logo.png"
+        },
+        "team2": {
+          "name": "Gen.G",
+          "logo": "Gen.Glogo square.png"
+        }
+      },
+      "score": {
+        "team1": 2,
+        "team2": 1
+      },
+      "winner": "T1"
+    },
+    {
+      "datetime_utc": "2025-09-26T15:00:00+00:00",
+      "datetime_kst": "2025-09-27T00:00:00+09:00",
+      "overview_page": "2025 Season World Championship/Play-In",
+      "phase": "Play-In",
+      "round": "Round 2",
+      "best_of": 5,
+      "teams": {
+        "team1": {
+          "name": "DRX",
+          "logo": "DRXlogo square.png"
+        },
+        "team2": {
+          "name": "KT Rolster",
+          "logo": "KT Rolsterlogo square.png"
+        }
+      },
+      "score": {
+        "team1": 3,
+        "team2": 2
+      },
+      "winner": "DRX"
+    }
+  ],
+  "upcoming_matches": [
+    {
+      "datetime_utc": "2025-10-01T12:00:00+00:00",
+      "datetime_kst": "2025-10-01T21:00:00+09:00",
+      "overview_page": "2025 Season World Championship/Main Event",
+      "phase": "Main Event",
+      "round": "Quarterfinals",
+      "best_of": 5,
+      "teams": {
+        "team1": {
+          "name": "Hanwha Life Esports",
+          "logo": "Hanwha Life Esportslogo square.png"
+        },
+        "team2": {
+          "name": "Dplus KIA",
+          "logo": "Dplus KIAlogo square.png"
+        }
+      },
+      "score": null,
+      "winner": null
+    }
+  ],
+  "all_matches": [
+    {
+      "datetime_utc": "2025-09-25T12:00:00+00:00",
+      "datetime_kst": "2025-09-25T21:00:00+09:00",
+      "overview_page": "2025 Season World Championship/Play-In",
+      "phase": "Play-In",
+      "round": "Round 1",
+      "best_of": 3,
+      "teams": {
+        "team1": {
+          "name": "T1",
+          "logo": "T1logo.png"
+        },
+        "team2": {
+          "name": "Gen.G",
+          "logo": "Gen.Glogo square.png"
+        }
+      },
+      "score": {
+        "team1": 2,
+        "team2": 1
+      },
+      "winner": "T1"
+    },
+    {
+      "datetime_utc": "2025-09-26T15:00:00+00:00",
+      "datetime_kst": "2025-09-27T00:00:00+09:00",
+      "overview_page": "2025 Season World Championship/Play-In",
+      "phase": "Play-In",
+      "round": "Round 2",
+      "best_of": 5,
+      "teams": {
+        "team1": {
+          "name": "DRX",
+          "logo": "DRXlogo square.png"
+        },
+        "team2": {
+          "name": "KT Rolster",
+          "logo": "KT Rolsterlogo square.png"
+        }
+      },
+      "score": {
+        "team1": 3,
+        "team2": 2
+      },
+      "winner": "DRX"
+    },
+    {
+      "datetime_utc": "2025-10-01T12:00:00+00:00",
+      "datetime_kst": "2025-10-01T21:00:00+09:00",
+      "overview_page": "2025 Season World Championship/Main Event",
+      "phase": "Main Event",
+      "round": "Quarterfinals",
+      "best_of": 5,
+      "teams": {
+        "team1": {
+          "name": "Hanwha Life Esports",
+          "logo": "Hanwha Life Esportslogo square.png"
+        },
+        "team2": {
+          "name": "Dplus KIA",
+          "logo": "Dplus KIAlogo square.png"
+        }
+      },
+      "score": null,
+      "winner": null
+    }
+  ]
+}
