@@ -1,203 +1,147 @@
-# LOL Worlds Schedule Fetcher
+# LOL Worlds 2025 Schedule Scraper
 
-Leaguepedia Cargo API를 사용하여 LOL 월드 챔피언십 일정과 결과를 JSON으로 가져오는 Python 스크립트입니다.
+네이버 e스포츠 API를 통해 2025 LOL World Championship 일정 및 결과를 수집합니다.
 
 ## 주요 기능
 
-- ✅ MatchSchedule 테이블에서 경기 일정/결과 조회
-- ✅ Teams 테이블과 JOIN하여 팀 로고 이미지 정보 포함
+- ✅ 네이버 e스포츠 API에서 월별 경기 데이터 수집
+- ✅ 팀 정보, 점수, 로고, 경기장 등 상세 정보 포함
 - ✅ UTC → KST 시간대 자동 변환
 - ✅ 과거 경기/예정 경기 자동 분류
-- ✅ API Rate Limit 대응 (쿼리 사이 1.5초 딜레이)
+- ✅ 빠르고 안정적인 API 기반 데이터 수집
 
-## 설치 및 환경 설정
-
-### pyenv 가상환경 (권장)
+## 설치
 
 ```bash
-# 가상환경이 이미 설정되어 있음
-cd /Users/heopil-yeong/Documents/lol-worlds-schedule
-
-# Python 버전 확인 (.python-version 파일로 자동 활성화)
-python --version  # Python 3.12.6
-
-# 의존성: 표준 라이브러리만 사용 (추가 설치 불필요)
+pip install requests
 ```
 
 ## 사용법
 
-### 기본 사용
-
+### 기본 사용 (10월, 11월 데이터 수집)
 ```bash
-# 현재 연도(2025) 데이터 가져오기
-python main.py --out lol_worlds_2025.json
-
-# 특정 연도 지정
-python main.py --year 2024 --out lol_worlds_2024.json
-
-# STDOUT으로 출력
-python main.py --year 2025
+python main.py --year 2025 --out lol_worlds_2025.json
 ```
 
-### 출력 JSON 구조
+### 특정 월만 수집
+```bash
+python main.py --year 2025 --months "10" --out lol_worlds_oct.json
+python main.py --year 2025 --months "11" --out lol_worlds_nov.json
+```
+
+### 여러 월 수집
+```bash
+python main.py --year 2025 --months "10,11,12" --out lol_worlds.json
+```
+
+### 표준 출력으로 결과 확인
+```bash
+python main.py --year 2025 --months "10"
+```
+
+## 출력 형식
 
 ```json
 {
   "tournament": "LOL Worlds",
   "year": 2025,
-  "updated_at": "2025-11-02T12:00:00+09:00",
+  "updated_at": "2025-11-03T17:35:16.971960+09:00",
   "source": {
-    "name": "Leaguepedia (lol.fandom.com) Cargo API",
-    "tables": ["MatchSchedule"],
-    "reference": "Module:CargoDeclare/MatchSchedule"
+    "name": "Naver Esports API",
+    "url": "https://esports-api.game.naver.com/service/v2/schedule/month"
   },
   "counts": {
-    "total": 50,
-    "past": 30,
-    "upcoming": 20
+    "total": 41,
+    "past": 40,
+    "upcoming": 1
   },
   "past_matches": [...],
   "upcoming_matches": [...],
-  "all_matches": [
-    {
-      "datetime_utc": "2025-09-25T12:00:00+00:00",
-      "datetime_kst": "2025-09-25T21:00:00+09:00",
-      "overview_page": "2025 Season World Championship/Play-In",
-      "phase": "Play-In",
-      "round": "Round 1",
-      "best_of": 3,
-      "teams": {
-        "team1": {
-          "name": "T1",
-          "logo": "T1logo.png"
-        },
-        "team2": {
-          "name": "Gen.G",
-          "logo": "Gen.Glogo.png"
-        }
-      },
-      "score": {
-        "team1": 2,
-        "team2": 1
-      },
-      "winner": "T1"
-    }
-  ]
+  "all_matches": [...]
 }
 ```
 
-## API Rate Limit 주의사항
+### 경기 데이터 구조
 
-Leaguepedia API는 다음과 같은 제한이 있습니다:
-
-- **쿼리당 결과 제한**: 일반 사용자 500개, 관리자 5,000개
-- **권장 딜레이**: 쿼리 사이 1-2초 대기 (스크립트에 1.5초 자동 적용)
-- **Rate Limiting**: 과도한 요청 시 일시적 차단 (10-15분 대기 필요)
-
-### Rate Limit 발생 시
-
-```bash
-# 에러 메시지
-API Error (ratelimited): You've exceeded your rate limit. Please wait some time and try again.
-
-# 해결 방법: 10-15분 대기 후 재시도
-sleep 600  # 10분 대기
-python main.py --year 2025 --out lol_worlds_2025.json
-```
-
-## 테스트
-
-### JOIN 쿼리 테스트
-
-Teams 테이블과의 JOIN이 정상 작동하는지 확인:
-
-```bash
-# Rate limit 해제 후 실행
-python test_join_query.py
-```
-
-예상 출력:
-```
-=== Success! Found 3 matches ===
-
-=== First Match Keys ===
-['MS DateTime UTC', 'MS Team1', 'MS Team2', 'MS Team1Score', 'MS Team2Score', 'MS Winner', 'MS OverviewPage', 'Team1Image', 'Team2Image']
-
-=== First Match Data ===
+```json
 {
-  "MS DateTime UTC": "2025-09-25 12:00:00",
-  "MS Team1": "T1",
-  "MS Team2": "Gen.G",
-  "Team1Image": "T1logo.png",
-  "Team2Image": "Gen.Glogo.png",
-  ...
+  "datetime_utc": "2025-11-09T07:00:00+00:00",
+  "datetime_kst": "2025-11-09T16:00:00+09:00",
+  "overview_page": "LOL Worlds",
+  "phase": "결승전",
+  "round": "결승전",
+  "best_of": 5,
+  "teams": {
+    "team1": {
+      "name": "kt 롤스터",
+      "logo": "https://nng-phinf.pstatic.net/..."
+    },
+    "team2": {
+      "name": "T1",
+      "logo": "https://nng-phinf.pstatic.net/..."
+    }
+  },
+  "score": {
+    "team1": 0,
+    "team2": 0
+  },
+  "winner": null,
+  "status": "BEFORE",
+  "venue": "중국 청두 동안호 Sports Park",
+  "vod": null,
+  "finished": false
 }
 ```
 
-## 기술 세부 사항
+## 2025 LOL Worlds 통계
 
-### API 쿼리 구조
+- **총 경기**: 41경기
+- **종료**: 40경기
+- **예정**: 1경기 (결승전: kt 롤스터 vs T1, 11/9 16:00 KST)
 
-```python
-# 테이블 JOIN
-tables = "MatchSchedule=MS, Teams=Team1, Teams=Team2"
+### 라운드별 경기 수
+- 플레이인: 1경기
+- 스위스 1R: 8경기
+- 스위스 2R: 8경기
+- 스위스 3R: 8경기
+- 스위스 4R: 6경기
+- 스위스 5R: 3경기
+- 8강: 4경기
+- 4강: 2경기
+- 결승전: 1경기
 
-# 팀 이름으로 조인
-join_on = "MS.Team1=Team1.Name,MS.Team2=Team2.Name"
+## API 정보
 
-# 필드 선택 (alias 사용)
-fields = [
-    "MS.DateTime_UTC",
-    "MS.Team1",
-    "MS.Team2",
-    "Team1.Image=Team1Image",  # Team1의 Image를 Team1Image로 alias
-    "Team2.Image=Team2Image",
-]
-```
+- **엔드포인트**: `https://esports-api.game.naver.com/service/v2/schedule/month`
+- **파라미터**:
+  - `month`: YYYY-MM 형식 (예: 2025-10)
+  - `topLeagueId`: world_championship
+  - `relay`: false
 
-### 필드명 매핑
+## 의존성
 
-API는 필드명을 공백으로 변환하여 반환합니다:
-- `MS.DateTime_UTC` → `"MS DateTime UTC"`
-- `MS.Team1` → `"MS Team1"`
-- `Team1Image` → `"Team1Image"` (alias는 그대로)
-
-스크립트는 여러 가능한 키 이름을 자동으로 시도합니다.
-
-## 문제 해결
-
-### 1. DateTime 필드가 null인 경우
-
-일부 경기는 시간 정보가 없을 수 있습니다 (TBD 경기).
-
-### 2. 팀 로고가 null인 경우
-
-Teams 테이블에 해당 팀 정보가 없거나 로고가 설정되지 않은 경우입니다.
-
-### 3. JOIN 실패
-
-팀 이름이 MatchSchedule과 Teams 테이블에서 정확히 일치해야 합니다.
-
-## 참고 자료
-
-- [Leaguepedia API Documentation](https://lol.fandom.com/wiki/Help:API_Documentation)
-- [MatchSchedule Table Schema](https://lol.fandom.com/wiki/Module:CargoDeclare/MatchSchedule)
-- [Teams Table Schema](https://lol.fandom.com/wiki/Module:CargoDeclare/Teams)
-- [MediaWiki Cargo API](https://www.mediawiki.org/wiki/Extension:Cargo)
-
-## 라이선스
-
-MIT License
+- Python 3.9+
+- requests 2.32.5+
 
 ## 변경 이력
 
-### v2.0 (2025-11-02)
-- ✅ Teams 테이블 JOIN으로 팀 로고 이미지 지원
-- ✅ Rate limit 대응 개선 (1.5초 딜레이)
-- ✅ 필드명 매핑 유연성 개선
-- ✅ 에러 처리 개선
+### v2.0.0 (2025-11-03)
+- ✅ Playwright 웹 스크래핑에서 **네이버 e스포츠 API 직접 호출**로 전환
+- ✅ 속도 및 안정성 대폭 개선 (브라우저 자동화 의존성 제거)
+- ✅ **전체 41개 경기 수집 완료** (10월 38경기 + 11월 3경기)
+- ✅ 팀 로고 URL 완전 지원
+- ✅ 경기 상태 분류 정확도 개선
 
-### v1.0
-- ✅ 기본 MatchSchedule 데이터 조회
-- ✅ UTC → KST 시간대 변환
-- ✅ 과거/예정 경기 분류
+### v1.0.0 (Initial - Playwright 기반)
+- ❌ Playwright 기반 웹 스크래핑 (window.__NEXT_DATA__)
+- ❌ 제한된 데이터 수집 (3개 경기만 수집됨)
+- ❌ 브라우저 자동화 의존성 필요
+
+### v0.x (Leaguepedia API)
+- Leaguepedia Cargo API 기반 구현
+- Rate limit 이슈로 인한 불안정성
+- 데이터 지연 및 불완전한 정보
+
+## 라이선스
+
+MIT
